@@ -1,7 +1,6 @@
-/* الجدول الأسبوعي - نسخة محمية: أوفلاين */
-const VERSION = 'tt-v2';
-const SHELL = ['./', './index.html', './data.enc.json'];
-
+/* خطة معاذ - نسخة محمية: أوفلاين */
+const VERSION = 'tt-v3';
+const SHELL = ['./','./index.html','./data.enc.json','./hero.jpg','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(VERSION);
@@ -9,7 +8,6 @@ self.addEventListener('install', e => {
     await self.skipWaiting();
   })());
 });
-
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
@@ -17,7 +15,6 @@ self.addEventListener('activate', e => {
     await self.clients.claim();
   })());
 });
-
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
@@ -34,8 +31,7 @@ self.addEventListener('fetch', e => {
     })());
     return;
   }
-  // ملف الجدول المشفّر: النت الأول عشان أي تحديث يبان، ولو مفيش نت نرجع للمحفوظ
-  if (url.pathname.indexOf('data.enc.json') !== -1) {
+  if (req.url.indexOf('data.enc.json') !== -1) {
     e.respondWith((async () => {
       try {
         const fresh = await fetch(req, { cache: 'no-store' });
