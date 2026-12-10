@@ -1,5 +1,5 @@
 /* الجدول الأسبوعي - نسخة محمية: أوفلاين */
-const VERSION = 'tt-v1';
+const VERSION = 'tt-v2';
 const SHELL = ['./', './index.html', './data.enc.json'];
 
 self.addEventListener('install', e => {
@@ -30,6 +30,20 @@ self.addEventListener('fetch', e => {
       } catch (err) {
         const c = await caches.open(VERSION);
         return (await c.match('./index.html')) || (await c.match('./')) || Response.error();
+      }
+    })());
+    return;
+  }
+  // ملف الجدول المشفّر: النت الأول عشان أي تحديث يبان، ولو مفيش نت نرجع للمحفوظ
+  if (url.pathname.indexOf('data.enc.json') !== -1) {
+    e.respondWith((async () => {
+      try {
+        const fresh = await fetch(req, { cache: 'no-store' });
+        if (fresh && fresh.ok) { const c = await caches.open(VERSION); await c.put(req, fresh.clone()); }
+        return fresh;
+      } catch (err) {
+        const c = await caches.open(VERSION);
+        return (await c.match(req)) || Response.error();
       }
     })());
     return;
