@@ -1,5 +1,5 @@
 /* خطة معاذ - نسخة محمية: أوفلاين */
-const VERSION = 'tt-v6';
+const VERSION = 'tt-v7';
 const SHELL = ['./','./index.html','./data.enc.json','./hero.jpg','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
